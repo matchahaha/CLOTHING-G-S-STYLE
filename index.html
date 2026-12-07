@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G'S STYLE — Streetwear &amp; Apparel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  
+  <header class="navbar">
+    <a href="#" class="logo">G'S STYLE<span>CLOTHING</span></a>
+    
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="#home">Home</a>
+      <a href="#shop">Collection</a>
+      <a href="#about">About</a>
+    </nav>
+    
+    <div class="header-actions">
+      <button type="button" class="admin-button" id="admin-nav-button" onclick="openAdminModal()">
+        Admin Portal
+      </button>
+      <button type="button" class="cart-button" onclick="toggleCart()">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+  
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="tagline">CLOTHING STORE 2027</p>
+      <h1>WEAR YOUR<br>OWN <span>IDENTITY.</span></h1>
+      <p>Structured streetwear crafted for everyday movement, clean silhouettes, and lasting comfort.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="shop-button">Explore Collection</a>
+      </div>
+    </div>
+  </section>
+  
+  <section class="shop-section" id="shop">
+    <div class="section-header">
+      <p class="tagline">ALL CLOTHES QUALITY</p>
+      <h2>OUR COLLECTION</h2>
+      <p class="description">We offer a curated selection of Hoodies,T-shirt,baggy Pants, and other stylish Comportable apparel suitable for all.</p>
+    </div>
+    
+    <div class="filters" role="tablist" aria-label="Product Categories">
+      <button type="button" class="filter active" onclick="filterProducts('All', this)">All</button>
+      <button type="button" class="filter" onclick="filterProducts('T-Shirts', this)">T-Shirts</button>
+      <button type="button" class="filter" onclick="filterProducts('Hoodies', this)">Hoodies</button>
+      <button type="button" class="filter" onclick="filterProducts('Pants', this)">Pants</button>
+    </div>
+    
+    <div class="product-grid" id="product-list"></div>
+  </section>
+  
+  <section class="about" id="about">
+    <div class="about-inner">
+      <p class="tagline">G'S STYLE BRAND</p>
+      <h2>MORE THAN JUST CLOTHES.</h2>
+      <p>
+        G'S STYLE is an independent apparel label focused on modern streetwear,
+        thoughtful fabrics, and effortless fit. Designed to move with you from day to night.
+      </p>
+    </div>
+  </section>
+  
+  <footer>
+    <div class="footer-inner">
+      <h2>G'S STYLE CLOTHING</h2>
+      <p>Wear your own identity.</p>
+      <p class="copyright">&copy; 2026 G'S STYLE Clothing Line. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <!-- Shopping Bag Drawer -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCartOutside(event)">
+    <aside class="cart-panel" aria-label="Add to Cart">
+      <div class="cart-header">
+        <div>
+          <p class="modal-eyebrow">YOUR SELECTION</p>
+          <h2>Add to Cart</h2>
+        </div>
+        <button type="button" class="close-button" onclick="toggleCart()" aria-label="Close Cart">✕</button>
+      </div>
+      
+      <div id="cart-items" class="cart-items-container"></div>
+      
+      <div class="cart-total">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cart-total">₱0.00</strong>
+        </div>
+        <button type="button" class="checkout-button" onclick="checkout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+  
+  <!-- Checkout Modal -->
+  <div class="checkout-overlay" id="checkout-overlay" onclick="closeCheckoutOutside(event)">
+    <div class="checkout-card">
+      <button type="button" class="close-button modal-close" onclick="closeCheckout()" aria-label="Close checkout">✕</button>
+      
+      <form class="checkout-form" id="checkout-form">
+        <p class="modal-eyebrow">ORDER DETAILS</p>
+        <h2>CHECKOUT</h2>
+        <p class="modal-subtitle">Complete your shipping information below.</p>
+        
+        <label for="customer-name">Full Name</label>
+        <input id="customer-name" type="text" placeholder="e.g. Gian Reyes" required>
+        
+        <label for="customer-address">Delivery Address</label>
+        <textarea id="customer-address" placeholder="House/Unit No., Street, Barangay, City/Province" required></textarea>
+        
+        <label for="payment-method">Payment Method</label>
+        <select id="payment-method" required>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="GCash (Demo)">GCash (Demo)</option>
+        </select>
+        
+        <div class="checkout-summary-box">
+          <span>Order Total</span>
+          <strong id="checkout-total">₱0.00</strong>
+        </div>
+        
+        <button type="submit" class="checkout-button">Place Order</button>
+      </form>
+      
+      <div id="order-confirmation" class="order-confirmation" style="display: none;">
+        <p class="modal-eyebrow">CONFIRMED</p>
+        <h2>ORDER PLACED</h2>
+        <p class="modal-subtitle">Thank you for shopping with G'S STYLE.</p>
+        <div id="order-receipt-details" class="receipt-box"></div>
+        <button type="button" class="checkout-button" onclick="closeCheckout()">Done</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Admin Auth & Dashboard Modal -->
+  <div class="admin-overlay" id="admin-overlay" onclick="closeAdminOutside(event)">
+    <div class="admin-panel">
+      <button type="button" class="close-button modal-close" onclick="closeAdminModal()" aria-label="Close admin modal">✕</button>
+      
+      <!-- Login & Registration -->
+      <div id="admin-auth-container">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">
+            Sign In
+          </button>
+          <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">
+            Create Account
+          </button>
+        </div>
+        
+        <p id="auth-feedback" class="form-feedback" role="alert"></p>
+        
+        <!-- Login Form -->
+        <form id="admin-login-form" class="admin-form">
+          <p class="modal-eyebrow">ADMIN ACCESS</p>
+          <h2>SIGN IN</h2>
+          <p class="admin-hint">Demo credentials: <strong>admin</strong> / <strong>G'S STYLE2026</strong></p>
+          
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" placeholder="Enter username" required>
+          
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter password" required>
+          
+          <button type="submit" class="checkout-button">Sign In to Dashboard</button>
+        </form>
+        
+        <!-- Register Form -->
+        <form id="admin-register-form" class="admin-form" style="display: none;">
+          <p class="modal-eyebrow">NEW ADMINISTRATOR</p>
+          <h2>REGISTER ACCOUNT</h2>
+          <p class="admin-hint">Create an admin account to manage products and view orders.</p>
+          
+          <label for="reg-fullname">Full Name</label>
+          <input id="reg-fullname" type="text" placeholder="e.g. Gian Reyes" required>
+          
+          <label for="reg-username">Username</label>
+          <input id="reg-username" type="text" placeholder="At least 3 characters" minlength="3" required>
+          
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" placeholder="At least 6 characters" minlength="6" required>
+          
+          <label for="reg-confirm">Confirm Password</label>
+          <input id="reg-confirm" type="password" placeholder="Re-enter password" minlength="6" required>
+          
+          <button type="submit" class="checkout-button">Register &amp; Continue</button>
+        </form>
+      </div>
+      
+      <!-- Logged-in Dashboard -->
+      <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <div class="admin-dashboard-header">
+          <div>
+            <p class="modal-eyebrow" id="admin-welcome-text">ADMINISTRATOR</p>
+            <h2>STORE DASHBOARD</h2>
+          </div>
+          <button type="button" class="logout-button" onclick="logoutAdmin()">Sign Out</button>
+        </div>
+        
+        <form id="add-product-form" class="admin-section-box">
+          <h3>Add New Product</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="new-product-name">Product Name</label>
+              <input id="new-product-name" type="text" placeholder="e.g. Boxy Heavy Tee" required>
+            </div>
+            <div>
+              <label for="new-product-category">Category</label>
+              <select id="new-product-category" required>
+                <option value="T-Shirts">T-Shirts</option>
+                <option value="Hoodies">Hoodies</option>
+                <option value="Pants">Pants</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-grid-2">
+            <div>
+              <label for="new-product-price">Price (₱)</label>
+              <input id="new-product-price" type="number" min="1" step="0.01" placeholder="599" required>
+            </div>
+            <div>
+              <label for="new-product-image">Image URL (Optional)</label>
+              <input id="new-product-image" type="url" placeholder="https://...">
+            </div>
+          </div>
+          
+          <button type="submit" class="add-button">Publish Product</button>
+        </form>
+        
+        <div class="admin-section-box">
+          <div class="section-inline-header">
+            <h3>Catalog Inventory</h3>
+            <span class="badge-pill" id="inventory-count">0 items</span>
+          </div>
+          <div id="admin-inventory-list" class="inventory-list"></div>
+        </div>
+        
+        <div class="admin-section-box">
+          <div class="section-inline-header">
+            <h3>Customer Orders</h3>
+            <span class="badge-pill" id="order-count">0 orders</span>
+          </div>
+          <div id="admin-orders-list" class="orders-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  
+  <script src="script.js"></script>
+</body>
+
+</html>
